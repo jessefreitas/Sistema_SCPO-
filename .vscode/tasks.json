@@ -1,0 +1,102 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Install Extension Dependencies",
+            "type": "shell",
+            "command": "npm",
+            "args": ["install"],
+            "group": "build",
+            "options": {
+                "cwd": "${workspaceFolder}/vscode-extension"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Package Extension",
+            "type": "shell",
+            "command": "npm",
+            "args": ["run", "package"],
+            "group": "build",
+            "options": {
+                "cwd": "${workspaceFolder}/vscode-extension"
+            },
+            "dependsOn": "Install Extension Dependencies",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Test Extension (F5 Debug)",
+            "type": "shell",
+            "command": "code",
+            "args": ["--extensionDevelopmentPath=${workspaceFolder}/vscode-extension", "${workspaceFolder}"],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Validate Snippets",
+            "type": "shell",
+            "command": "node",
+            "args": ["-e", "try { JSON.parse(require('fs').readFileSync('${workspaceFolder}/vscode-extension/snippets/specialized-scpo.json', 'utf8')); console.log('✅ specialized-scpo.json is valid'); } catch(e) { console.error('❌ specialized-scpo.json has errors:', e.message); process.exit(1); }"],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Start n8n Workflow",
+            "type": "shell",
+            "command": "npx",
+            "args": ["n8n", "start"],
+            "group": "build",
+            "isBackground": true,
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Test All SCPO Components",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Validate Snippets",
+                "Package Extension",
+                "Start n8n Workflow"
+            ],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared"
+            }
+        }
+    ]
+}
